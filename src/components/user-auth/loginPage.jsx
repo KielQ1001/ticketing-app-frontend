@@ -43,7 +43,7 @@ function LoginPage() {
 
         if(loggedIn && successData.scope === 'password_reset_only') {
             addToast({msg: 'Password reset required', type: 'warn'});
-            return navigate('/password-reset');
+            return setShowResetJSX(true);
         }
 
         addToast({msg: `Welcome ${successData?.firstName ?? ''}!`, type: 'success'});
