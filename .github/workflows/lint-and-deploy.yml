@@ -36,7 +36,7 @@ jobs:
         run: npx eslint . --ext .js,.jsx
 
       - name: Run Frontend Tests
-        run: npx vitest run --passWithNoTests
+        run: npx vitest run
 
   docker:
     needs: lint-and-test

@@ -1,7 +1,7 @@
 import userEvent from "@testing-library/user-event";
 import { expect, describe, it } from "vitest";
 import LoginPage from "../components/user-auth/loginPage";
-import { getByTestId, render, screen } from "./helpers/utils";
+import { getByTestId, render, screen, testJWTs } from "./helpers/utils";
 
 describe('Test LoginPage', () => {
     it('Successfully renders login HTML', () => {
@@ -39,6 +39,9 @@ describe('Test LoginPage', () => {
             expect(screen.queryByTestId(item)).not.toBeInTheDocument()
         );
 
+    })
+    it('Returns a JWT and navigates to dashboard on successful login', () => {
+        render(<LoginPage/>)
     })
 })
 

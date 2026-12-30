@@ -80,7 +80,7 @@ function useDemoLogin () {
                 let errorData;
                 
                 try {
-                    errorData = response.json();
+                    errorData = await response.json();
                 } catch (e){
                     throw new Error(`Error was not JSON. Status: ${response.status}`)
                 }
