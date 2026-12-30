@@ -2,6 +2,9 @@ import userEvent from "@testing-library/user-event";
 import { expect, describe, it } from "vitest";
 import LoginPage from "../components/user-auth/loginPage";
 import { getByTestId, render, screen, testJWTs } from "./helpers/utils";
+import { faker } from "@faker-js/faker";
+import { Route, Routes } from "react-router";
+import { jwtDecode } from "jwt-decode";
 
 describe('Test LoginPage', () => {
     it('Successfully renders login HTML', () => {
@@ -40,8 +43,51 @@ describe('Test LoginPage', () => {
         );
 
     })
-    it('Returns a JWT and navigates to dashboard on successful login', () => {
-        render(<LoginPage/>)
+    it('Returns a JWT and navigates to dashboard on successful login', async () => {
+        const user = userEvent.setup();
+        const domTree = () => (
+            <Routes>
+                <Route path="/login" element={<LoginPage/>}/>
+                <Route path="/dashboard" element={<div>Dashboard</div>}/>
+            </Routes>
+        )
+        render(domTree(), {
+            initialEntries: ['/login']
+        })
+        const emailInput = screen.getByTestId('email-input');
+        const passwordInput = screen.getByTestId('password-input');
+        const loginButton = screen.getByTestId('login-button');
+
+        const fakeData = {
+            email: faker.internet.email(),
+            pass: faker.internet.password()
+        }
+
+        await user.type(emailInput, fakeData.email);
+
+        expect(emailInput).toHaveValue(fakeData.email);
+
+        await user.type(passwordInput, fakeData.pass);
+        
+        expect(passwordInput).toHaveValue(fakeData.pass);
+
+        await user.click(loginButton);
+
+        const dashStub = await screen.findByText('Dashboard');
+        const token = sessionStorage.getItem('auth-token');
+        const decoded = jwtDecode(token)
+        
+        expect(dashStub).toBeDefined();
+        expect(token).toBeDefined();
+        expect(decoded).toMatchObject({
+            user: {
+                id: '12345',
+                role: 'Admin',
+                companyId: '12345',
+                department: '12345',
+                scope: 'user_scope'
+            }
+        });
     })
 })
 
