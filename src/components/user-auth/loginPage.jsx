@@ -13,7 +13,7 @@ function LoginPage() {
         password: ''
     });
 
-    const {loginFunc, loggedIn, loggingIn, successData, errorData, isError} = useLogin();
+    const {loginFunc, loggedIn, loggingIn, isError} = useLogin();
 
     const { addToast } = useContext(ToastContext);
     
@@ -34,21 +34,21 @@ function LoginPage() {
     };
 
     const handleLogin = async () => {
-        await loginFunc(loginData);
 
-        if(isError) {
-            setError(errorData.message);
-            console.log(errorData);
-        };
+        try {
+            await loginFunc(loginData);
 
-        if(loggedIn && successData.scope === 'password_reset_only') {
-            addToast({msg: 'Password reset required', type: 'warn'});
-            return setShowResetJSX(true);
+            if(loggedIn && response.scope === 'password_reset_only') {
+                addToast({msg: 'Password reset required', type: 'warn'});
+                return setShowResetJSX(true);
+            }
+
+            addToast({msg: `Welcome ${response?.firstName ?? ''}!`, type: 'success'});
+            return navigate('/dashboard');
+
+        } catch (error) {
+            setError(error.message);
         }
-
-        addToast({msg: `Welcome ${successData?.firstName ?? ''}!`, type: 'success'});
-        return navigate('/dashboard');
-
     }
 
     return (
@@ -194,10 +194,16 @@ function LoginPage() {
                                             data-testid='email-input'
                                             id="email"
                                             type="email"
-                                            className="
-                                            bg-wiseRose4/15 p-4 rounded-md outline-none transition-all duration-150 font-lato
-                                            hover:bg-wiseRose4/35 focus:bg-wiseRose4/35 
-                                            "
+                                            className={`
+                                                ${error
+                                                    ? `
+                                                        border border-red-400 bg-red-100
+                                                    `
+                                                    : `bg-wiseRose4/15 `
+                                                }
+                                                p-4 rounded-md outline-none transition-all duration-150 font-lato
+                                                hover:bg-wiseRose4/35 focus:bg-wiseRose4/35 w-full
+                                            `}
                                             placeholder="Enter your email"
                                             value={loginData.email}
                                             onChange={(e) => setLoginData({...loginData, email: e.target.value})}
@@ -231,10 +237,16 @@ function LoginPage() {
                                             data-testid='password-input'
                                             id="password"
                                             type={inputType}
-                                            className="
-                                            bg-wiseRose4/15 p-4 rounded-md outline-none transition-all duration-150 font-lato
-                                            hover:bg-wiseRose4/35 focus:bg-wiseRose4/35 w-full
-                                            "
+                                            className={`
+                                                ${error
+                                                    ? `
+                                                        border border-red-400 bg-red-100
+                                                    `
+                                                    : `bg-wiseRose4/15`
+                                                }
+                                                 p-4 rounded-md outline-none transition-all duration-150 font-lato
+                                                hover:bg-wiseRose4/35 focus:bg-wiseRose4/35 w-full
+                                            `}
                                             placeholder="Enter your password"
                                             value={loginData.password}
                                             onChange={(e) => setLoginData({...loginData, password: e.target.value})}
@@ -253,7 +265,10 @@ function LoginPage() {
                                     <div className="subtext-section">
                                         {error ? (
                                             <>
-                                                <p data-testid='error-pop-up' className="error-pop-up">
+                                                <p data-testid='error-pop-up' 
+                                                    className="
+                                                        text-red-500 font-semibold text-center
+                                                ">
                                                     {error}
                                                 </p>
                                             </>
@@ -264,7 +279,7 @@ function LoginPage() {
                                         )}
 
                                     </div>
-                                    <div className="-mt-10">    
+                                    <div className="">    
                                         <button type="button"
                                             onClick={() => handleLogin()}
                                             data-testid="login-button"

@@ -54,8 +54,7 @@ function useLogin () {
         loginFunc: login.mutateAsync,
         loggingIn: login.isPending,
         loggedIn: login.isSuccess,
-        errorData: login.error,
-        isError: login.isError,
+        isError: login.isError
     }
 };
 
