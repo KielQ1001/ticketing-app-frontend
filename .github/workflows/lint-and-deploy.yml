@@ -52,7 +52,7 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            ghcr.io/unidentifiableusername1001/ticketing-app
+            ghcr.io/KielQ1001/ticketing-app
           tags: |
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
             type=ref,event=branch
