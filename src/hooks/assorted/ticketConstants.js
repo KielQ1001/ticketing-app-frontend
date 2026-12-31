@@ -13,7 +13,7 @@ const calculateTimeElapsed = (updateDate) => {
     const dateUpdated = new Date(updateDate);
     const delta = dateNow - dateUpdated;
 
-    if(delta < 0 || !dateUpdated instanceof Date || dateUpdated.toString() === 'Invalid Date') return null;
+    if(delta < 0 || !(dateUpdated instanceof Date) || dateUpdated.toString() === 'Invalid Date') return null;
 
     const minsPassed = delta / 60000;
 
