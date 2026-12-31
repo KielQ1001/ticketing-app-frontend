@@ -10,19 +10,9 @@ export function TicketTable({tickets}) {
     const navigate = useNavigate();
 
     const goToTicket = (ticketObj) => {
-
         addRecent(ticketObj);
-
         navigate(`/ticket/${ticketObj._id}`);
     };
-
-    const headerHover = (bool) => {
-        if(bool === true) {
-            return 'opacity-100';
-        }
-        
-        return 'opacity-0'
-    }
 
     const colorRender = (status) => {
         if (status === 'Open') 
@@ -44,8 +34,7 @@ export function TicketTable({tickets}) {
     }
 
     return (
-        <div className='overflow-auto'>
-            {someFakeVar}
+        <div className='overflow-auto'> 
             <table 
                 className='w-full text-left border-collapse'> 
                 <thead 
@@ -64,7 +53,6 @@ export function TicketTable({tickets}) {
                         <th className='py-3 px-4'>
                             Team
                         </th>
-
                         <th className='py-3 px-4'>
                             Assignee
                         </th>

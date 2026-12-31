@@ -4,14 +4,13 @@ import { useGetComments, useAddComment } from '../../../hooks/ticket-fetch/useTi
 import { ReadOnlyEditor } from './ReadOnlyEditor';
 import { RichTextEditor } from '../../tip-tap-text-editor/TipTap';
 import { calculateTimeElapsed } from '../../../hooks/assorted/ticketConstants';
+import { SuspendedComments } from './SuspendedComments';
 
 export function NewComment({mentionsStateFunc, ticketData}) {
 
     const [searchParams, setSearchParams] = useSearchParams();
-
     const [showCommentInput, setShowCommentInput] = useState(false);
     const [newComment, setNewComment] = useState(null);
-    
     const { comments, isGettingComments, errorGettingComments } = useGetComments(searchParams);
     const { addComment, isAdding, errorAdding, commentAdded } = useAddComment();
 
@@ -52,6 +51,14 @@ export function NewComment({mentionsStateFunc, ticketData}) {
                 }
             });
         };
+
+    if(isGettingComments) return (
+        <><SuspendedComments/></>
+    )
+
+    if(errorGettingComments) return (
+        <></>
+    )
     
     return (
         <div className='flex flex-col flex-1 min-h-0 pb-5 font-lato'>
@@ -166,7 +173,7 @@ export function NewComment({mentionsStateFunc, ticketData}) {
                             </>) : (<></>)}
                         </div>
                     )) : (
-                        <div className='text-wiseGrey4'>
+                        <div className='text-wiseGrey4 p-4'>
                             No comments to show...
                         </div>
                     )}

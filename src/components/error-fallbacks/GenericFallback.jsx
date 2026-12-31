@@ -2,24 +2,22 @@ import { getErrorMessage } from "react-error-boundary";
 
 export function GenericFallback({ error, resetErrorBoundary }) {
     return (
-        <div role="alert">
+        <div role="alert"
+            className="
+                p-7 flex flex-col gap-5
+            "
+        >
             <p
                 className="
                     text-3xl font-lato
                 "
             >
-                Something went wrong:
+                We couldn't load this content. Please try again or navigate to a different page.
             </p>
-            <pre
-                className="
-                    font-lato
-                "
-            >
-                {getErrorMessage(error)}
-            </pre>
             <button
                 className="
                     button1-no-width
+                    self-start w-20
                 "
                 onClick={resetErrorBoundary}
             >
