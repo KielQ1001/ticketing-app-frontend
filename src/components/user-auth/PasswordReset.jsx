@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { usePasswordReset } from "../../hooks/user-fetch-hooks/useUsers";
 import { useLogin } from "../../hooks/auth/useLogin";
 
@@ -109,7 +109,7 @@ export function PasswordReset () {
                     </span>
                 </label>
                 <input
-                    date-testid='reset-password-input'
+                    data-testid='old-password-input'
                     id="password"
                     type={inputType}
                     className="
@@ -150,7 +150,7 @@ export function PasswordReset () {
                     </span>
                 </label>
                 <input
-                    date-testid='new-password-input'
+                    data-testid='new-password-input'
                     id="password"
                     type={inputType}
                     className="

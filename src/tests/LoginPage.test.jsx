@@ -88,6 +88,71 @@ describe('Test LoginPage', () => {
                 scope: 'user_scope'
             }
         });
+    });
+    it('Updates JSX following click of "Forgot password', async () => {
+
+        const user = userEvent.setup();
+        render(
+            <Routes>
+                <Route path="/login" element={<LoginPage/>}/>
+            </Routes>,
+            {
+                initialEntries: ['/login']
+            }
+        );
+
+        const resetPass = screen.getByTestId('reset-password-link');
+
+        await user.click(resetPass);
+
+        const notToExist = [
+            'login-heading',
+            'register-link',
+            'email-input',
+            'reset-password-link',
+            'login-button',
+            'password-input',
+            'error-pop-up',
+        ];
+
+        const toExist = [
+            'reset-heading',
+            'show-password',
+            'new-password-input', 
+            'old-password-input',
+            'reset-email-input',
+            'reenter-new-password-input',
+            "reset-button"
+        ].map((element) => screen.getByTestId(element));
+
+        toExist.forEach((item) => {
+            expect(item).toBeInTheDocument();
+        })
+
+        notToExist.forEach((item) =>
+            expect(screen.queryByTestId(item)).not.toBeInTheDocument()
+        );
+
+    })
+    it('Navigates to register page', async () => {
+        const user = userEvent.setup();
+        const domTree = () => (
+            <Routes>
+                <Route path="/login" element={<LoginPage/>}/>
+                <Route path="/register" element={<div>Register</div>}/>
+            </Routes>
+        )
+        render(domTree(), {
+            initialEntries: ['/login']
+        });
+
+        const registerLink = await screen.findByTestId('register-link');
+
+        await user.click(registerLink);
+        
+        const registerStubb = await screen.findByText('Register');
+
+        expect(registerStubb).toBeInTheDocument();
     })
 })
 
