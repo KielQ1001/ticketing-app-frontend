@@ -1,7 +1,7 @@
 import userEvent from "@testing-library/user-event";
 import { expect, describe, it } from "vitest";
 import LoginPage from "../components/user-auth/loginPage";
-import { getByTestId, render, screen, testJWTs } from "./helpers/utils";
+import { render, screen } from "./helpers/utils";
 import { faker } from "@faker-js/faker";
 import { Route, Routes } from "react-router";
 import { jwtDecode } from "jwt-decode";
