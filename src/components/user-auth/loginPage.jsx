@@ -13,7 +13,7 @@ function LoginPage() {
         password: ''
     });
 
-    const {loginFunc, loggedIn, loggingIn, isError} = useLogin();
+    const {loginFunc, loggedIn, loggingIn, successResponse} = useLogin();
 
     const { addToast } = useContext(ToastContext);
     
@@ -38,12 +38,12 @@ function LoginPage() {
         try {
             await loginFunc(loginData);
 
-            if(loggedIn && response.scope === 'password_reset_only') {
+            if(loggedIn && successResponse?.scope === 'password_reset_only') {
                 addToast({msg: 'Password reset required', type: 'warn'});
                 return setShowResetJSX(true);
             }
 
-            addToast({msg: `Welcome ${response?.firstName ?? ''}!`, type: 'success'});
+            addToast({msg: `Welcome ${successResponse?.firstName ?? ''}!`, type: 'success'});
             return navigate('/dashboard');
 
         } catch (error) {
@@ -309,7 +309,9 @@ function LoginPage() {
                                 </> 
                             )
                             : (
-                                <PasswordReset/>
+                                <PasswordReset
+                                    resetJSX={setShowResetJSX}
+                                />
                             )
                         }
       

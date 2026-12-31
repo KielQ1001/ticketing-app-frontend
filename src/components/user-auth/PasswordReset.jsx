@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useState, useEffect, useContext } from "react";
 import { usePasswordReset } from "../../hooks/user-fetch-hooks/useUsers";
 import { useLogin } from "../../hooks/auth/useLogin";
+import { ToastContext } from "../../context/toast-notification/ToastContext";
 
-export function PasswordReset () {
+export function PasswordReset ({resetJSX}) {
 
     const [resetForm, setResetForm] = useState({
         email: '',
@@ -11,7 +11,7 @@ export function PasswordReset () {
         newPassword: '',
     });
 
-    const navigate = useNavigate();
+    const { addToast } = useContext(ToastContext);
 
     const [newPassComparator, setNewPassComparator] = useState('');
 
@@ -35,10 +35,17 @@ export function PasswordReset () {
     const handleSubmit = async () => {
 
         if (resetForm.newPassword !== newPassComparator) {
-            return setShowError("The new passwords don't match.");
+            return setShowError({
+                source: "comparator",
+                message: "New passwords don't match"
+            });
 
         } else if (resetForm.newPassword == resetForm.oldPassword) {
-            return setShowError("Your new password can't be your old password");
+            return setShowError({
+                source: "comparator",
+                message: "Your new password can't be your old password"
+            });
+            
         };
 
         try {
@@ -49,10 +56,14 @@ export function PasswordReset () {
             });
 
             if (sessionStorage.getItem('auth-token')){
-                resetPassFunc(resetForm);
+                setShowError(null)
+                await resetPassFunc(resetForm);
+                addToast({msg: "Password update! Redirecting to login page.", type: "success"});
+                setTimeout(() => resetJSX(false), 2000)
+                
             };
         } catch (e) {
-            console.log(e.message)
+            setShowError(e.message);
         }
     }
 
@@ -153,10 +164,16 @@ export function PasswordReset () {
                     data-testid='new-password-input'
                     id="password"
                     type={inputType}
-                    className="
-                        bg-wiseRose4/15 p-4 rounded-md outline-none transition-all duration-150 font-lato
+                    className={`
+                        ${showError
+                            ? `
+                                border border-red-400 bg-red-100
+                            `
+                            : `bg-wiseRose4/15`
+                        }
+                        p-4 rounded-md outline-none transition-all duration-150 font-lato
                         hover:bg-wiseRose4/35 focus:bg-wiseRose4/35 w-full
-                    "
+                    `}
                     placeholder="Enter your new password"
                     value={resetForm.newPassword}
                     onClick={() => setCurrPassInput('newPassword')}
@@ -194,10 +211,16 @@ export function PasswordReset () {
                     data-testid='reenter-new-password-input'
                     id="password"
                     type={inputType}
-                    className="
-                        bg-wiseRose4/15 p-4 rounded-md outline-none transition-all duration-150 font-lato
+                    className={`
+                        ${showError
+                            ? `
+                                border border-red-400 bg-red-100
+                            `
+                            : `bg-wiseRose4/15`
+                        }
+                        p-4 rounded-md outline-none transition-all duration-150 font-lato
                         hover:bg-wiseRose4/35 focus:bg-wiseRose4/35 w-full
-                    "
+                    `}
                     placeholder="Re-enter your new password"
                     value={newPassComparator}
                     onClick={() => setCurrPassInput('reenterPassword')}
@@ -221,8 +244,8 @@ export function PasswordReset () {
             <div className="subtext-section">
                 {showError ? (
                     <>
-                        <p data-testid='error-pop-up' className="error-pop-up">
-                            {showError}
+                        <p data-testid='error-pop-up' className="text-red-500 font-semibold text-center">
+                            {showError.message}
                         </p>
                     </>
                 ) : (
@@ -232,7 +255,7 @@ export function PasswordReset () {
                 )}
 
             </div>
-            <div className="-mt-10">    
+            <div className="">    
                 <button type="button"
                     data-testid="reset-button"
                     onClick={() => handleSubmit()} 
